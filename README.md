@@ -53,3 +53,13 @@ The Space route contains a dynamically imported, mobile-safe experience boundary
 - Replace the current visual placeholders and `/public/images/hero.jpg` with licensed AVIF/WebP photography using `next/image` when final assets arrive.
 - Update the address, telephone, social links and canonical URL in `src/config/site.ts`.
 - The site supports reduced motion, keyboard-accessible dialogs, escape-to-close, responsive layouts and visible focus states.
+
+## Production deployment
+
+The frontend has its own production image and deployment lifecycle. Public Next.js variables are embedded during image build, so rebuild whenever `NEXT_PUBLIC_API_URL` or `NEXT_PUBLIC_SITE_URL` changes.
+
+```bash
+NEXT_PUBLIC_API_URL=https://api.montauk.vn docker compose -f compose.deploy.yml up -d --build
+```
+
+The container runs as a non-root user on port `3000`. Terminate TLS and configure the public hostname at the reverse proxy or hosting platform. Frontend and backend remain independently built, versioned, and deployed.
