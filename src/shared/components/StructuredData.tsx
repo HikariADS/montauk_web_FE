@@ -1,0 +1,2 @@
+import { site } from "@/config/site";
+export function StructuredData() { const data = { "@context":"https://schema.org", "@type":"CafeOrCoffeeShop", name:site.name, description:site.description, url:site.url, telephone:site.phone, address:{ "@type":"PostalAddress", streetAddress:"174 Kim Ma", addressLocality:"Hanoi", addressCountry:"VN" }, servesCuisine:["Coffee","Cocktails"] }; return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />; }

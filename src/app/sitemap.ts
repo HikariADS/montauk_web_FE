@@ -1,0 +1,1 @@
+import type { MetadataRoute } from "next"; import { site } from "@/config/site"; export default function sitemap():MetadataRoute.Sitemap{return ["","/story","/menu","/vinyl","/gallery","/events","/space","/reservation","/contact"].map(path=>({url:`${site.url}${path}`,lastModified:new Date(),changeFrequency:path===""?"weekly":"monthly",priority:path===""?1:.7}))}

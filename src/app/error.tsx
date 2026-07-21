@@ -1,0 +1,1 @@
+"use client"; export default function Error({reset}:{reset:()=>void}){return <main className="error-state"><p className="label">THE NEEDLE SKIPPED</p><h1>Something went wrong.</h1><p>Let’s put that side on again.</p><button className="button" onClick={reset}>Try again</button></main>}

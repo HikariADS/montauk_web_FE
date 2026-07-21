@@ -1,0 +1,1 @@
+import Link from "next/link"; export default function NotFound(){return <main className="error-state"><p className="label">404 · OFF THE RECORD</p><h1>This track isn’t here.</h1><Link href="/" className="button">Return home</Link></main>}

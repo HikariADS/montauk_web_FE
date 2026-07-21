@@ -1,0 +1,4 @@
+import type { Metadata } from "next"; import dynamic from "next/dynamic"; import { PageHero } from "@/shared/components/PageHero";
+const SpaceExperience=dynamic(()=>import("@/features/space/components/SpaceExperience").then(m=>m.SpaceExperience),{ssr:false,loading:()=> <div className="space-loading">Preparing the room…</div>});
+export const metadata:Metadata={title:"The Space",description:"Step inside Montauk's listening room and bar.",alternates:{canonical:"/space"}};
+export default function SpacePage(){return <main><PageHero eyebrow="THE SPACE" index="06" title="Come inside." intro="A lightweight preview of the room. The production 3D scene can be connected here when the final GLB model is ready."/><section className="space-section section"><SpaceExperience/><div className="space-caption"><span>3D TOUR PLACEHOLDER</span><p>Lazy-loaded architecture · mobile-safe fallback · ready for React Three Fiber and GLB assets.</p></div></section></main>}

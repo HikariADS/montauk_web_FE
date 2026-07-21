@@ -1,0 +1,1 @@
+export function Visual({ tone, className = "", label }: { tone:string; className?:string; label?:string }) { return <div className={`visual visual-${tone} ${className}`} role="img" aria-label={label}>{label && <span>{label}</span>}</div>; }
