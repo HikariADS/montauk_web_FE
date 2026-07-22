@@ -1,2 +1,3 @@
-import { env } from "@/config/env"; import { gallery } from "@/shared/constants/mock-data"; import type { GalleryItem } from "@/shared/types/content"; import { apiClient } from "./api-client";
-export async function getGallery(): Promise<GalleryItem[]> { return env.apiUrl ? apiClient<GalleryItem[]>("/api/v1/gallery") : gallery; }
+import { env } from "@/config/env"; import { gallery } from "@/shared/constants/mock-data"; import type { GalleryItem } from "@/shared/types/content"; import { apiClient, type PagedResult } from "./api-client";
+type ApiGallery={id:string;altText:string;asset:{width:number|null;height:number|null}};
+export async function getGallery(): Promise<GalleryItem[]> { if(!env.apiUrl)return gallery;const x=await apiClient<PagedResult<ApiGallery>>("/api/v1/gallery?pageSize=100");return x.items.map(i=>({id:i.id,alt:i.altText,tone:"ink",format:i.asset.width&&i.asset.height?(i.asset.width>i.asset.height?"landscape":i.asset.width<i.asset.height?"portrait":"square"):"square"})); }

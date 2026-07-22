@@ -1,3 +1,4 @@
 import { env } from "@/config/env"; import { apiClient } from "./api-client";
 export type ReservationPayload = { name: string; phone: string; email?: string; date: string; time: string; guests: number; note?: string };
-export async function createReservation(payload: ReservationPayload) { if (!env.apiUrl) { await new Promise((resolve) => setTimeout(resolve, 700)); return { id: "mock-reservation" }; } return apiClient<{ id: string }>("/api/v1/reservations", { method: "POST", body: JSON.stringify(payload) }); }
+export async function createReservation(payload: ReservationPayload) { if (!env.apiUrl) { await new Promise((resolve) => setTimeout(resolve, 700)); return { id: "mock-reservation" }; } return apiClient<{ id: string }>("/api/v1/reservations", { method: "POST", headers:{"Idempotency-Key":crypto.randomUUID()}, body: JSON.stringify({customerName:payload.name,phone:payload.phone,email:payload.email,guestCount:payload.guests,reservationAt:new Date(`${payload.date}T${payload.time}:00`).toISOString(),note:payload.note}) }); }
+export const getReservationSlots=(date:string):Promise<unknown[]>=>apiClient(`/api/v1/reservation-slots?date=${encodeURIComponent(date)}`);

@@ -1,2 +1,3 @@
-import { env } from "@/config/env"; import { events } from "@/shared/constants/mock-data"; import type { EventItem } from "@/shared/types/content"; import { apiClient } from "./api-client";
-export async function getEvents(): Promise<EventItem[]> { return env.apiUrl ? apiClient<EventItem[]>("/api/v1/events") : events; }
+import { env } from "@/config/env"; import { events } from "@/shared/constants/mock-data"; import type { EventItem } from "@/shared/types/content"; import { apiClient, type PagedResult } from "./api-client";
+type ApiEvent={id:string;title:string;description:string;startAt:string;registrationEnabled:boolean};
+export async function getEvents(): Promise<EventItem[]> { if(!env.apiUrl)return events;const x=await apiClient<PagedResult<ApiEvent>>("/api/v1/events?pageSize=100");return x.items.map(i=>{const d=new Date(i.startAt);return{id:i.id,title:i.title,description:i.description,date:d.toLocaleDateString("en-GB",{day:"2-digit",month:"short"}).toUpperCase(),time:d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),type:i.registrationEnabled?"REGISTRATION":"EVENT"}}); }
